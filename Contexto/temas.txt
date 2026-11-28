@@ -1,0 +1,17 @@
+Contenidos
+En el tema 1, Toma de decisiones bajo incertidumbre y cadenas de Markov, se abordan el criterio maxi-min, el criterio maxi-max, el criterio de arrepentimiento y el criterio de valor esperado. Asimismo, se estudian las cadenas de Markov, las ecuaciones de Chapman-Kolmogorov, la clasificación de estados, las cadenas ergódicas, las probabilidades límite y los procesos de decisión de Markov.
+
+En el tema 2, Procesos de Poisson, se analizan la distribución exponencial, los procesos de conteo, las distribuciones de tiempo entre eventos, los procesos de Poisson no homogéneos y los procesos de Poisson compuestos.
+
+En el tema 3, Líneas de espera, se revisan los modelos exponenciales, los modelos con un solo servidor, los modelos con varios servidores, los modelos con capacidad finita, el modelo M/G/1 y el modelo G/M/1.
+
+En el tema 4, Simulación, se tratan la generación de números aleatorios, las técnicas de simulación de variables aleatorias continuas y las técnicas de reducción de varianza.
+
+Contenidos procedimentales
+En el tema 1, Toma de decisiones bajo incertidumbre y cadenas de Markov, el alumno resolverá problemas de toma de decisiones bajo incertidumbre aplicando los criterios maxi-min, maxi-max, de arrepentimiento y de valor esperado; identificará y clasificará los diferentes estados en una cadena de Markov; representará matricial y gráficamente una cadena de Markov; determinará la distribución límite de una cadena de Markov; y aplicará procesos de decisión de Markov a la toma de decisiones bajo incertidumbre.
+
+En el tema 2, Procesos de Poisson, el alumno identificará los procesos de conteo como un caso especial de los procesos estocásticos, identificará los diferentes tipos de procesos de Poisson y aplicará los diferentes tipos de procesos de Poisson a problemas del área de ingeniería y ciencias.
+
+En el tema 3, Líneas de espera, el alumno identificará los diferentes modelos de líneas de espera y aplicará los diferentes modelos de líneas de espera a la solución de problemas de ingeniería y ciencias.
+
+En el tema 4, Simulación, el alumno generará conjuntos de números aleatorios utilizando diferentes algoritmos, aplicará diferentes técnicas de simulación para variables aleatorias continuas a problemas del área de ingeniería y ciencias y aplicará diferentes técnicas de reducción de varianza a problemas del área de ingeniería y ciencias.
