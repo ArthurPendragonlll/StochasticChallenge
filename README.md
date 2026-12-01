@@ -15,3 +15,10 @@ Abre la raíz de este repositorio en VS Code. Ejecuta `uv sync --locked` en la t
 Para ejecutar un notebook desde la terminal sin abrir VS Code: `uv run --with nbconvert jupyter nbconvert --to notebook --execute --inplace stage4.ipynb`.
 
 Los CSV comprimidos y el catálogo de estaciones están en `data/`. La limpieza compartida está en `src/stage1_data.py` y la descripción del reto en `Contexto/`.
+
+## Stage 5 y entregas finales
+
+Ejecuta `stage5.ipynb` desde la raíz con el mismo kernel. Reconstruye las metas del Stage 3 y los escenarios de demanda del Stage 4 desde los datos locales. Separa retiros y devoluciones recuperados, estima los viajes adicionales y calcula el saldo de NOx, PM2.5 y CO₂ según los kilómetros adicionales de reparto. La sección 3 contiene los supuestos de viajes y distancia. El apéndice contiene los factores de emisión y los ejemplos de reparto.
+
+- [Informe final](Informe_final_ECOBICI.docx)
+- [Presentación para el Centro para el Futuro de las Ciudades](Presentacion_final_ECOBICI.pptx)
