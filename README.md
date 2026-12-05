@@ -20,5 +20,3 @@ Los CSV comprimidos y el catálogo de estaciones están en `data/`. La limpieza 
 
 Ejecuta `stage5.ipynb` desde la raíz con el mismo kernel. Reconstruye las metas del Stage 3 y los escenarios de demanda del Stage 4 desde los datos locales. Separa retiros y devoluciones recuperados, estima los viajes adicionales y calcula el saldo de NOx, PM2.5 y CO₂ según los kilómetros adicionales de reparto. La sección 3 contiene los supuestos de viajes y distancia. El apéndice contiene los factores de emisión y los ejemplos de reparto.
 
-- [Informe final](Informe_final_ECOBICI.docx)
-- [Presentación para el Centro para el Futuro de las Ciudades](Presentacion_final_ECOBICI.pptx)

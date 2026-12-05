@@ -1,0 +1,313 @@
+% Compile from Report/ with pdflatex (two passes) or tectonic.
+% The PNG files are the original figures saved in stage1.ipynb and stage4.ipynb.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2.25cm,top=2.15cm,bottom=2.15cm,headheight=15pt,headsep=0.55cm]{geometry}
+% English is the default document language.
+\usepackage{amsmath,booktabs,graphicx,xcolor,hyperref}
+\definecolor{ink}{HTML}{173F45}
+\definecolor{muted}{HTML}{4F6466}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdflang={en},pdftitle={Bicycle Redistribution under Uncertain Demand},pdfsubject={Opening inventories for ECOBICI stations near Hesíodo--Lamartine}}
+\graphicspath{{figuras/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.15}
+\makeatletter
+\def\ps@reportstyle{\def\@oddhead{\small\sffamily\color{muted}ECOBICI\hfill}
+\def\@oddfoot{\small\sffamily\color{muted}\hfill\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{reportstyle}
+\newcommand{\stageheading}[1]{\clearpage\section[#1]{\sffamily\color{ink}#1}}
+\newcommand{\subheading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\captionlabel}[1]{{\small\sffamily\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\tableheading}[1]{\refstepcounter{table}\captionlabel{Table \thetable.\enspace #1}}
+\newcommand{\reportfigure}[3]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\par
+\refstepcounter{figure}\begin{minipage}{0.96\linewidth}\small\textbf{Figure \thefigure.} #3\end{minipage}\end{center}}
+\begin{document}
+\thispagestyle{reportstyle}
+\vspace*{0.65cm}
+{\sffamily\bfseries\color{muted} TECHNICAL REPORT \enspace / \enspace MEXICO CITY\par}
+\vspace{0.35cm}
+{\fontsize{30}{33}\selectfont\bfseries\color{ink} Bicycle Redistribution\\ under Uncertain Demand\par}
+\vspace{0.22cm}
+{\large ECOBICI Station 208 and its eleven neighbors \enspace$\cdot$\enspace December 2026\par}
+\medskip
+{\small\sffamily
+\begin{tabular}{@{}l@{\hspace{1.1cm}}l@{}}
+Arturo Emiliano Garcia Fuentes & José Pablo Aguilar Santamaría\\
+{\color{muted}A01661034} & {\color{muted}A01662308}\\[3pt]
+Lucas Alejandro Barkovich Carreño & Omar José Bolaños Valencia\\
+{\color{muted}A01667826} & {\color{muted}A01668319}
+\end{tabular}\par}
+\vspace{0.4cm}
+{\color{ink}\hrule height 1pt}
+\bigskip
+\subheading{The operator's decision}
+An empty station can prevent a rider from starting a trip. A full station leaves a rider who has already made the trip searching for a place to dock. Both failures make bike sharing less reliable for short trips and connections to public transit. How many bikes should each station hold before the morning and afternoon peaks, when the day's demand is still unknown?
+
+\textbf{Pilot the 07:00 allocation first.} On 20 of the 22 weekday mornings studied, stations 208 and 211 lost bikes while stations 201 and 205 gained them. Given an assumed opening fleet of 148 bikes, the model places 24 bikes in the 25 docks at station 208 and leaves all 19 docks at station 201 available for returns. In the afternoon, returns at station 208 exceed pickups on average, and its opening target falls to two bikes.
+
+\subheading{Expected service and environmental effects}
+With the average hourly demand profile, 5,000 paired simulations estimate \textbf{62.71 fewer failures per morning peak} (95\% confidence interval, 62.42 to 63.00) and \textbf{11.58 fewer per afternoon peak} (11.31 to 11.84). The reference allocation starts every station half full, rounded down. Historical data cover completed trips. Measuring the gain over actual operations would also require opening inventories and operator transfer records.
+
+If the operator covers both peaks on all 22 weekdays, the central scenario projects \textbf{830 additional bike trips}, of which about \textbf{68 would replace car trips}. Extra truck mileage determines the net emissions benefit. At five additional diesel truck kilometers per weekday, the intervention would save 13.47 kg of CO$_2$ over the period while increasing emissions of nitrogen oxides and fine particulate matter.
+
+\medskip
+{\small\color{muted}Service estimates cover the twelve stations. Emissions estimates cover the car travel displaced and the additional redistribution mileage attributable to the intervention.}
+
+\stageheading{Trip data and subnetwork selection}
+Each row in ECOBICI's monthly file~\cite{trips} represents a completed trip and identifies the station, date and time at both ends. The file groups trips by return date. For example, 147 trips in the October 2026 file began in earlier months. We therefore assigned each pickup and return to its own station and service date. We reconstructed timestamps in both monthly files and found no zero or negative trip durations and no exact duplicate rows.
+
+\tableheading{Network-wide event counts after each cleaning step.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{October 2026}&\multicolumn{2}{c}{October 2025}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Step, in order applied & Pickups & Returns & Pickups & Returns\\\midrule
+Rows in source file & 1,599,384&1,599,384&1,754,353&1,754,353\\
+Service date outside October & $-370$&$-363$&$-319$&$-303$\\
+Trip duration over 24 hours & $-26$&$-30$&$-38$&$-47$\\
+Weekend service day & $-333{,}855$&$-333{,}858$&$-318{,}824$&$-318{,}829$\\
+Pickup after closing & $-16$&0&$-18$&0\\\midrule
+Events retained &1,265,117&1,265,133&1,435,154&1,435,174\\\bottomrule
+\end{tabular}\end{center}
+The service day begins at 05:00, with pickups available until 00:30 the next calendar day~\cite{hours}. Returns continue after closing. In 2026, 99.4\% of the 3,612 after-hours returns came from trips that began during operating hours. We retained 2,475 late returns in the cleaned weekday data. The hourly models use the 05:00--00:30 window. Median trip duration was 12.23 minutes and the 99th percentile was 53.8 minutes, so the 24-hour cutoff removed only the extreme tail.
+
+\subheading{Why use weekdays for the operating policy?}
+We compared hourly counts per calendar day across 22 weekdays and nine weekend days. Weekdays averaged 57,469 pickups and peaked at 08:00, with a second rise late in the workday. Weekends averaged 37,214 and peaked at 13:00. Pooling both would dilute the morning surge. We therefore used Monday--Friday service days for station selection, rate estimation and policy evaluation.
+
+\reportfigure{0.78}{weekday-weekend}{Average pickups per hour across ECOBICI on weekdays and weekends in October 2026. The cleaned weekday average was 57,505 pickups per \emph{service day}, compared with 57,469 per calendar weekday before cleaning. Source: Stage 1.}
+
+
+
+\clearpage
+\subheading{How stable was the weekday pattern?}
+The same weekday--weekend distinction was visible a year earlier. In October 2025 the weekday average was 62,373 pickups and the busiest hour began at 18:00. Excluding October 8 and 20, 2025 in a sensitivity check changed the year-over-year decline from 7.86\% to 10.89\% without changing either year's peak hour. The comparison supports studying both commute peaks while estimating the policy from October 2026 alone.
+
+\reportfigure{0.91}{perfil-horario}{Mean hourly pickups by year and day type. Both Octobers show a morning and a late-day weekday peak. Their relative heights differ between years. Source: Stage 1.}
+
+\subheading{Most-used stations and the candidate shortlist}
+We first ranked stations twice across the full month, once by pickups and once by returns. Station 271-272 led both lists with 11,026 pickups and 20,384 returns. A station can handle many trips in both directions yet still accumulate bikes if returns consistently exceed pickups.
+
+\reportfigure{0.82}{most-used-stations}{The 15 busiest stations for pickups (left) and returns (right) across all October 2026 calendar days. The bars count completed events at each trip endpoint. Source: Stage 1.}
+
+We then repeated the two rankings on the cleaned weekday service days and kept stations appearing in both top-15 lists. This produced eleven candidate centers: 001, 014, 018, 027, 038, 064, 208, 266-267, 271-272, 548 and 555. The next step compared each center with its neighbors to find where local transfers could address opposing flows.
+
+\clearpage
+\subheading{Why center the analysis on Hesíodo--Lamartine?}
+The November 19, 2026 snapshot of the GBFS station catalog~\cite{catalog} contains 677 stations. All 676 station codes in the 2026 trip file matched a public catalog code. One 2025 code, 1000, remained unidentified (17 pickups and 41 returns). We used the November docking capacities and assumed they also applied during the study period.
+
+For each of the eleven candidate centers, we selected its eleven nearest active neighbors by straight-line distance. Let $b_i$ denote returns minus pickups at station $i$ during one peak on one day. The number of bikes for which a local net inflow coincides with a net outflow elsewhere in the zone is
+\[
+ \min\!\left\{\sum_i \max(b_i,0),\;\sum_i\max(-b_i,0)\right\}.
+\]
+Around station 208, opposing flows averaged 70.3 bikes per morning and 12.9 per afternoon. Using unrounded values, the two peaks summed to 83.1 bikes per weekday. The runner-up, the zone around station 064, averaged 37.9. Station 271-272 alone gained 419.3 bikes per day, but its neighbors tended to gain bikes as well. Its zone averaged only 2.0 bikes of opposing flow across both peaks.
+
+\reportfigure{0.75}{balance-diario}{Net flow by station, peak and weekday. Green indicates more pickups, maroon more returns, and white an equal count, including zero activity. The morning pattern recurs across days and is less consistent in the afternoon. Source: Stage 1.}
+
+All eleven neighbors lie within 554 m of station 208 and recorded direct trips to or from it. Among trips with both endpoints retained after cleaning, 2,952 stayed inside the zone, 21,789 entered and 26,464 left. Each morning, stations 208 and 211 lost an average of 54 and 44 bikes, while 201 and 205 gained 23 and 20. On 18 of 22 afternoons, some stations gained bikes while others lost them. Station 208 itself gained bikes on 12 afternoons and lost them on eight. These findings support separate targets for each peak and inclusion of trips crossing the subnetwork boundary.
+
+\stageheading{A stochastic model of station inventory}
+Let $X_i(t)$ denote the number of bikes docked at station $i$, with capacity $C_i$ and possible states $0,\ldots,C_i$. During hour $h$, we model return and pickup attempts as independent Poisson processes with rates $\lambda_{ih}$ and $\mu_{ih}$, respectively. A completed return adds one bike and a completed pickup removes one. A return at capacity or a pickup at zero counts as a failure and leaves inventory unchanged. This finite birth--death chain represents both physical limits with rates that we can estimate by hour. Ross gives the underlying continuous-time Markov chain and Poisson process theory~\cite{ross1996}.
+
+The hourly generator has entries $q_{x,x+1}=\lambda_{ih}$ for $x<C_i$ and $q_{x,x-1}=\mu_{ih}$ for $x>0$. All other off-diagonal entries are zero and each row sums to zero. From an initial distribution $p_i(a)$, the inventory distribution within the hour is $p_i(t)=p_i(a)\exp[(t-a)Q_{ih}]$. Each hour's final distribution becomes the next hour's initial condition. The model assumes fixed capacity and no truck visits during a peak. Trips connecting stations may create dependencies that the local model omits.
+
+\subheading{Estimating rates and checking the assumptions}
+For each station and hour, we divided completed pickups or returns by total exposure, including zero-count cells. Each full hourly bin contributed 22 hours across the month, and the 00:00--00:30 bin contributed 11 hours. Station 208 averaged 29.92 pickups and 11.98 returns per hour in the morning. Pickups rose from 16.55 at 07:00 to 41.32 at 08:00. Afternoon rates averaged 17.59 pickups and 18.90 returns. A single peak-wide rate would conceal when inventory is under the most pressure.
+
+\tableheading{Median variance-to-mean ratios for daily counts by station and hour.}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Morning (36 cells)} & \multicolumn{2}{c}{Afternoon (48 cells)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Exposure & Pickups & Returns & Pickups & Returns\\\midrule
+All station-days & 2.63 & 1.80 & 2.97 & 1.85\\
+Excluding low-activity station-days & 1.92 & 1.24 & 2.37 & 1.54\\\bottomrule
+\end{tabular}\end{center}
+
+A fixed-rate Poisson count has a variance-to-mean ratio of one. At station 208, the ratio reached 7.88 for pickups at 08:00. As a sensitivity check, we excluded 14 of 264 station-days with zero movements or less than one quarter of that station's median activity. All four median ratios fell but remained above one. We retained all 22 weekdays in the baseline because the records cannot establish whether stations were closed on low-activity days.
+
+Completed trips measure demand the system served. An empty station may record few pickups precisely when many riders want to leave. The excess variability limits the value of fixed rates for predicting a particular day, and independence of attempts remains unverified. We therefore checked simulated counts against held-out weekdays and compared allocations under three demand profiles.
+
+\stageheading{Opening inventories and service optimization}
+Given opening stock $x$, let $p_{i,j}(t\mid x)$ be the probability of finding $j$ bikes at station $i$ at time $t$. The expected loss over $[a,b]$ gives equal weight to each failed pickup and return:
+\[
+ L_i(x)=\underbrace{\int_a^b\mu_i(t)\,p_{i,0}(t\mid x)\,dt}_{\text{failed pickups}}
+       +\underbrace{\int_a^b\lambda_i(t)\,p_{i,C_i}(t\mid x)\,dt}_{\text{failed returns}}.
+\]
+We computed $L_i(x)$ for every feasible starting stock using the matrix exponential of the hourly generator augmented with two columns for failures. The assumed fleet is $B=\sum_i\lfloor C_i/2\rfloor=148$. The operator minimizes $\sum_i L_i(x_i)$ subject to integer stocks $0\le x_i\le C_i$ and $\sum_i x_i=B$. For station $i$ and a fleet subtotal $b$, dynamic programming minimizes $L_i(x)+D_{i-1}(b-x)$ over feasible stocks. Tracing the choices back from $D_{12}(148)$ gives the twelve targets jointly.
+
+\tableheading{Target number of bikes at each station when the peak begins.}
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Station & Location & Docks & Reference & 07:00 & 16:00\\\midrule
+208 & Hesíodo--Lamartine &25&12&24&2\\
+211 & Isaac Newton--Horacio &35&17&34&6\\
+212 & Hegel--Horacio &35&17&26&11\\
+204 & Temístocles--Homero &27&13&25&12\\
+218 & Hegel--Ibarbourou &23&11&4&16\\
+223 & Isaac Newton--Presidente Masaryk &35&17&5&21\\
+224 & Hegel--Presidente Masaryk &15&7&1&9\\
+200 & Emerson--Av. Ejército Nacional &27&13&2&16\\
+210 & Eugenio Sue--Horacio &27&13&26&15\\
+201 & Lope de Vega--Av. Ejército Nacional &19&9&0&15\\
+245 & Lago Onega--Av. Ejército Nacional &21&10&1&12\\
+205 & Taine--Homero &19&9&0&13\\\midrule
+\multicolumn{2}{l}{Total at peak opening}&308&148&148&148\\\bottomrule
+\end{tabular}\end{center}
+The two peaks are separate opening decisions. Starting from the reference allocation requires moving 63 bikes before 07:00 and 28 before 16:00, counting each delivered bike once. Actual transfers depend on the stocks the operator finds, the time available and the vehicle's carrying capacity.
+
+\tableheading{Expected failures per peak using the month's mean hourly rates.}
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Peak & Policy & Pickups & Returns & Total & Reduction\\\midrule
+Morning & Reference &104.04&28.37&132.41& ---\\
+       & Proposed  &58.74&11.09&69.83&47.26\%\\
+Afternoon  & Reference &25.56&6.17&31.73& ---\\
+       & Proposed  &18.33&1.79&20.11&36.60\%\\\bottomrule
+\end{tabular}\end{center}
+The last bike at station 208 illustrates the trade-off across stations. Fixing its morning stock at 23, 24 or 25 bikes and reoptimizing the other eleven stations yields 69.885, 69.826 and 70.273 expected failures, respectively. Leaving one dock open at station 208 gives the lowest network-wide loss.
+
+\stageheading{Simulation, validation and policy comparison}
+The simulator samples hourly Poisson pickup and return counts at each station, shuffles the order of attempts, updates inventory after each completed movement and carries the stock into the next hour. Two checks at station 208 verified the boundary behavior. Starting with one bike blocked the second of two pickups. Starting with 24 bikes in 25 docks blocked the second of two returns.
+
+\subheading{Checking the simulator against the model and recorded trips}
+With 5,000 independent replications per peak and the half-full reference allocation, the simulator averaged 132.72 failures per morning (95\% confidence interval, 132.14 to 133.30) and 31.92 per afternoon (31.55 to 32.28). The analytical expectations of 132.41 and 31.73 fall inside the respective intervals, verifying that the simulation reproduces the model's losses.
+
+We then estimated rates on 17 weekdays and held out five to compare \emph{completed movements}. For October 26--30, training used earlier days only. For October 12--16, it included days before and after the held-out week. Both checks assumed the half-full opening allocation.
+
+\reportfigure{0.78}{validacion-octubre}{October 26--30. Points show observed hourly counts across the subnetwork. The band covers the middle 90\% of simulated counts. Morning pickups repeatedly exceeded the upper edge of the band. Source: Stage 4.}
+
+\tableheading{Mean completed pickups per hour in the two held-out weeks.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{Morning}&\multicolumn{2}{c}{Afternoon}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+October dates & Observed & Simulated & Observed & Simulated\\\midrule
+12--16 &114.9&92.0&85.8&90.3\\
+26--30 &135.3&91.7&99.8&87.7\\\bottomrule
+\end{tabular}\end{center}
+The simulation underestimated morning pickups and returns in both weeks. The afternoon error changed direction between weeks. Observed day-to-day variability exceeded simulated variability for both movements and peaks. At month-end, the standard deviation of morning pickups across weekdays, averaged over the peak's hours, was 26.9 observed versus 9.2 simulated.
+
+\clearpage
+\subheading{How many failures does changing the opening inventory prevent?}
+We replayed each sequence of attempts in the same order under both allocations. In replication $r$, the difference $D_r=F_{r,\mathrm{ref}}-F_{r,\mathrm{prop}}$ counts the failures avoided for that demand sequence. An approximate 95\% confidence interval for the mean is $\bar D\pm1.96\,s_D/\sqrt{5{,}000}$. Pairing gives both policies identical demand, an application of common random numbers for simulation comparisons~\cite{ross2013}.
+
+\tableheading{Paired simulations under the average hourly profile. Values are failures per peak.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Peak & Reference & Proposed & Avoided (95\% CI) & Reduction & Runs improved\\\midrule
+Morning &132.72&70.01&62.71 (62.42 to 63.00)&47.25\%&100.00\%\\
+Afternoon  &31.92&20.34&11.58 (11.31 to 11.84)&36.28\%&86.84\%\\\bottomrule
+\end{tabular}\end{center}
+The largest gain came from morning pickups. Failed pickups fell from 104.26 to 58.82 and failed returns from 28.45 to 11.19. In the afternoon they fell from 25.85 to 18.57 and from 6.07 to 1.77, respectively. The intervals measure Monte Carlo precision with rates held fixed. Unobserved attempts, unknown opening inventories and variation in demand across days introduce further uncertainty.
+
+\subheading{Sensitivity to low, typical and high demand}
+For each peak separately, we ranked weekdays by completed pickups plus returns and split them into groups of 7, 8 and 7. We estimated hourly rates by station within each group and kept the Stage 3 targets fixed, as the operator must decide before observing demand. Low- and high-demand mornings averaged 546.9 and 750.1 completed movements. The corresponding afternoon averages were 534.4 and 787.1. Some stations recorded zero movements even in the high-demand group.
+
+\tableheading{Failures per peak in 5,000 paired replications for each demand scenario.}
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Peak & Demand & Reference & Proposed & Avoided (95\% CI) & Reduction\\\midrule
+Morning & Low  &83.86&38.25&45.61 (45.30 to 45.93)&54.39\%\\
+ & Typical &148.36&82.12&66.23 (65.94 to 66.53)&44.64\%\\
+ & High   &165.87&97.09&68.79 (68.53 to 69.05)&41.47\%\\\addlinespace
+Afternoon & Low   &15.86&14.70&1.15 (0.93 to 1.38)&7.28\%\\
+ & Typical &34.53&20.88&13.65 (13.38 to 13.92)&39.54\%\\
+ & High   &58.41&36.97&21.44 (21.17 to 21.72)&36.71\%\\\bottomrule
+\end{tabular}\end{center}
+The proposed allocation reduced mean failures in all six comparisons. A high-demand morning still produced 97.09 failures using targets optimized for the average profile. On a quiet afternoon, the full redistribution avoided just 1.15 failures on average. The afternoon dispatch decision therefore also depends on the extra cost and mileage of moving the bikes.
+
+\clearpage
+\subheading{Choosing a policy under uncertain demand}
+The two panels use a common horizontal scale. The morning allocation prevents more failures in absolute terms across all three demand levels, and busy mornings still have the highest remaining loss.
+\begin{center}
+\includegraphics[width=0.78\linewidth]{escenarios-am}\par
+\includegraphics[width=0.78\linewidth]{escenarios-pm}\par
+\refstepcounter{figure}\begin{minipage}{0.96\linewidth}\small\textbf{Figure \thefigure.}
+Mean failures per peak under the half-full reference (blue) and the proposed redistribution (orange). Both panels are original Stage 4 outputs.\end{minipage}
+\end{center}
+
+\tableheading{Decision criteria expressed as failures per peak. Lower scores are better.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ &\multicolumn{2}{c}{Morning}&\multicolumn{2}{c}{Afternoon}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Criterion & Reference & Proposed & Reference & Proposed\\\midrule
+Worst case (maximin payoff) &165.87&97.09&58.41&36.97\\
+Best case (maximax payoff) &83.86&38.25&15.86&14.70\\
+Maximum regret &68.79&0.00&21.44&0.00\\
+October-weighted expected loss &133.41&72.92&36.19&24.03\\\bottomrule
+\end{tabular}\end{center}
+All four criteria favor the proposed allocation. Its maximum regret is zero because it has the lower mean loss under every scenario. Expected loss weights the three scenario means by their October shares of $7/22$, $8/22$ and $7/22$. This gives 72.92 proposed morning failures, compared with 70.01 when the simulator uses one average demand profile. Blocking at empty or full stations makes the order of averaging matter: a busy hour can reach a physical limit that an average hour never reaches.
+
+\stageheading{Impact, recommendation and conclusions}
+Only recovered pickups can generate additional bike trips. A successful return helps someone whose trip is already underway. We integrated expected losses separately for each Stage 4 scenario and weighted them by the number of weekdays in that group. This gives separate counts of recovered pickups and returns.
+
+\tableheading{Expected gains per peak, weighted by the October demand frequencies.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ &\multicolumn{2}{c}{Recovered services}&Failures& Bikes & Failures avoided\\
+\cmidrule(lr){2-3}
+Peak & Pickups & Returns & avoided & moved & per bike moved\\\midrule
+Morning &43.39&17.24&60.62&63&0.96\\
+Afternoon  &6.90&5.32&12.22&28&0.44\\\bottomrule
+\end{tabular}\end{center}
+The analytical calculation gives 60.62 failures avoided per morning, close to the weighted simulation estimate of 60.49. On a quiet afternoon, the analytical gain is 1.30 failures, or only 0.05 per bike moved. The morning offers a larger service gain for the redistribution effort.
+
+\subheading{From recovered pickups to avoided car travel}
+Covering both peaks for 22 weekdays would recover an estimated 1,106.37 pickups. Let $f$ be the share that generates an additional bike trip, $s$ the share of those trips that displaces a car trip, and $d$ the road distance of the displaced trip. For $R$ recovered pickups, the projections are $Rf$ additional bike trips, $Rfs$ avoided car trips and $Rfsd$ avoided car-kilometers.
+
+\tableheading{Sensitivity of the mode-shift estimate over 22 weekdays.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Scenario & $f$ & $s$ & $d$ (km) & Extra bike trips & Car trips avoided & Car-km avoided\\\midrule
+Low &50\%&5\%&1&553.18&27.66&27.66\\
+Central &75\%&8.25\%&2&829.78&68.46&136.91\\
+High &100\%&20\%&3&1,106.37&221.27&663.82\\\bottomrule
+\end{tabular}\end{center}
+The central case assumes that 75\% of riders whose pickup is recovered would otherwise have given up cycling for that trip. In the 2023 ECOBICI survey~\cite{survey23}, 8.25\% of respondents said they would have driven for that trip or leg. Applying this share assumes similar behavior near station 208 and that the car journey would be eliminated. The 2 km road-distance assumption draws on 16,748 peak-hour trips starting in the zone, with a mean straight-line distance of 1.90 km. The actual driving routes are unknown.
+
+Per weekday, the central case yields 37.72 additional bike trips, 3.11 avoided car trips and 6.22 avoided car-kilometers. Using the 14\% who reported in 2014~\cite{survey14} that they would have traveled alone by car gives 116.2 avoided car trips over the month. The 2025 survey~\cite{survey25} asked about replacing any transport mode. The three scenarios illustrate sensitivity to assumptions and have no assigned probabilities.
+
+\clearpage
+\subheading{Air quality and emissions from redistribution}
+For each pollutant $p$, we calculated net emissions savings over the study period as
+\[
+ E_p=K_{\mathrm{car}}\,e_{\mathrm{car},p}
+       -22\,k_{\mathrm{truck}}\,e_{\mathrm{diesel},p}.
+\]
+Here $K_{\mathrm{car}}$ is the total car distance avoided over 22 weekdays and $k_{\mathrm{truck}}$ is the \emph{additional} daily truck distance, including detours and empty runs. The 2020 Mexico City metropolitan area emissions inventory~\cite{sedema} provides factors for private gasoline cars and diesel freight vehicles up to 3.8 metric tons. In grams per vehicle-kilometer, the respective car and truck factors are 1.243 and 1.722 for NO$_x$, 0.033 and 0.171 for PM$_{2.5}$, and 551.23 and 563.67 for CO$_2$.
+
+\tableheading{Net emissions reductions over 22 weekdays in the central case, covering both peaks.}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Extra truck distance per weekday & NO$_x$ (g) & PM$_{2.5}$ (g) & CO$_2$ (kg)\\\midrule
+0 km  &170.18&4.52&75.47\\
+5 km  &$-19.24$&$-14.29$&13.47\\
+15 km &$-398.08$&$-51.91$&$-110.54$\\\bottomrule
+\end{tabular}\end{center}
+Negative values indicate higher emissions than under the reference. The break-even distances are 1.20 additional truck kilometers per weekday for PM$_{2.5}$, 4.49 for NO$_x$ and 6.09 for CO$_2$. At five extra kilometers, the intervention still saves CO$_2$ while increasing both local air pollutants. These thresholds assume the stated vehicle and coverage of both peaks. Estimating changes in ambient concentrations would require measurements and an atmospheric model.
+
+\subheading{Recommended pilot}
+Pilot the 07:00 targets on comparable weekdays, alternating usual operations and the proposed allocation. At each station, record opening stock and failed pickups and returns. For each redistribution run, log bikes moved, service time and extra vehicle-kilometers. A short rider survey can establish what travelers would have done without an available bike and how far they would have driven. These observations would let the operator measure service improvement against current practice and reassess emissions before extending the pilot to afternoons.
+
+\subheading{Reproducing the analysis}
+The data, notebooks and analysis code are available in the public project repository:
+\par\url{https://github.com/ArthurPendragonlll/StochasticChallenge}\par
+{\small The challenge brief is in \texttt{Contexto/ResumenChallenge.txt}. The two October trip files and the archived station catalog are in \texttt{data/}. From the repository root, run \texttt{uv sync --locked} and execute \texttt{stage1.ipynb} through \texttt{stage5.ipynb} with the \texttt{.venv} kernel. The report follows the five notebooks in order. Data cleaning is in \texttt{src/stage1\_data.py} and the loss and allocation calculations are in \texttt{src/station\_inventory.py}. The simulation uses base seed 202610. The figures reproduce the notebooks' saved outputs.}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{trips} ECOBICI. \emph{Open trip data, October 2025 and October 2026}. Monthly trip-level files for Mexico City. \href{https://ecobici.cdmx.gob.mx/datos-abiertos/}{ECOBICI open data portal}.
+\bibitem{hours} ECOBICI. \emph{Operating hours and station locations}. \href{https://ecobici.cdmx.gob.mx/horario-y-ubicaciones/}{Official operating schedule}.
+\bibitem{catalog} ECOBICI. \emph{GBFS station information}. Station codes, coordinates and docking capacities. Project snapshot retrieved November 19, 2026. \href{https://gbfs.mex.lyftbikes.com/gbfs/en/station_information.json}{Station information feed}.
+\bibitem{ross1996} Ross, S.~M. (1996). \emph{Stochastic Processes} (2nd ed.). Wiley Series in Probability and Mathematical Statistics. John Wiley \& Sons. \href{https://www.wiley.com/en-nl/shop/general-introductory-statistics/stochastic-processes-2nd-edition-p-9780471120629}{ISBN 978-0-471-12062-9}.
+\bibitem{ross2013} Ross, S.~M. (2013). \emph{Simulation} (5th ed.). Academic Press. \href{https://www.sciencedirect.com/book/monograph/9780124158252/simulation}{ISBN 978-0-12-415825-2}.
+\bibitem{survey23} ECOBICI. \emph{2023 user survey}, question 13. Trip-specific alternative mode in the absence of ECOBICI. \href{https://ecobici.cdmx.gob.mx/wp-content/uploads/2024/10/Encuesta-ECOBICI-2023.pdf\#page=18}{Survey report}.
+\bibitem{survey14} ECOBICI. \emph{2014 user survey}, p.~18. Historical comparison for traveling alone by car. \href{https://ecobici.cdmx.gob.mx/wp-content/uploads/2022/07/ecobici_2014_encuesta.pdf\#page=18}{Survey report}.
+\bibitem{survey25} ECOBICI. \emph{2025 user survey}, question 9. Self-reported replacement of transport modes. \href{https://ecobici.cdmx.gob.mx/wp-content/uploads/2026/02/Encuesta-ECOBICI-2025-1.pdf}{Survey report}.
+\bibitem{sedema} Secretaría del Medio Ambiente de la Ciudad de México (SEDEMA). (2023). \emph{2020 Emissions Inventory for the Mexico City Metropolitan Area}. Tables 54--55, emission factors for gasoline cars and diesel freight vehicles. \href{https://proyectos.sedema.cdmx.gob.mx/datos/storage/app/media/docpub/sedema/inventario-emisiones-cdmx-2020bis.pdf\#page=142}{Inventory report}.
+\end{thebibliography}
+\end{document}
